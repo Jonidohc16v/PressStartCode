@@ -378,4 +378,19 @@ textarea {
     display: inline-block;
     justify-self: start
   }
+
 }
+
+/* Examples cannot be selected or copied: students type them, that is how it sticks. */
+  .steps code,
+  .steps pre {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none
+  }
+
+  .paste-note {
+    margin: 6px 0 0;
+    color: var(--sun);
+    font-size: 14px
+  }

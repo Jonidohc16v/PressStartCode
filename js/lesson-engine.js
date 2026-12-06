@@ -66,6 +66,23 @@
       timer = setTimeout(update, 250);
     });
 
+    // No pasting or dropping text into the editor: students type the code themselves.
+    var note = document.createElement('p'), noteTimer;
+    note.className = 'paste-note'; note.setAttribute('role', 'status'); note.hidden = true;
+    note.textContent = 'Pasting is turned off. Type the code yourself, that is how you learn. :)';
+    ed.insertAdjacentElement('afterend', note);
+    function refuse(e) {
+      e.preventDefault();
+      note.hidden = false;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(function () { note.hidden = true; }, 4000);
+    }
+    ed.addEventListener('paste', refuse);
+    ed.addEventListener('drop', refuse);
+    ed.addEventListener('beforeinput', function (e) {
+      if (/^insertFrom(Paste|Drop|Yank)/.test(e.inputType)) refuse(e);
+    });
+
     // "Start again" needs two presses so code is never erased by accident.
     rb.addEventListener('click', function () {
       if (!armed) {
