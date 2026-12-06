@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press Start Code</title>
+  <meta name="description" content="Free, self-paced coding lessons with a retro arcade look. Start with coding, right in your browser.">
+  <meta name="theme-color" content="#0d0618">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Mr+Dafoe&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="style/base.css">
+  <link rel="stylesheet" href="style/home.css">
+  <link rel="stylesheet" href="style/lesson.css">
+  <link rel="stylesheet" href="style/about.css">
+</head>
+<body>
+
+  <noscript><p class="nojs">Press Start Code uses JavaScript to run the lessons.</p></noscript>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home">PRESS START CODE</a>
+      <nav aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#map">Course map</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Screen: home -->
+    <div id="view-home">
+      <div class="hero">
+        <canvas id="grain" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="frame">
+            <div class="frame">
+              <div class="screen">
+                <h1>Press Start Code</h1>
+                <span class="script">learn to code, retro style<span class="cursor" aria-hidden="true">_</span></span>
+                <p>Build cool retro things while you learn. No experience needed, nothing to install, and you go at your own pace.</p>
+                <a class="btn" id="main-cta" href="#lesson-1">Start coding</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <section class="block" id="map">
+          <h2>Course map</h2>
+          <p class="sub">Start at level 1. Each lesson ends with something you made yourself.</p>
+          <div class="map">
+            <div class="level open">
+              <small>LEVEL 1</small>
+              <h3>Press Start</h3>
+              <p>HTML and CSS basics</p>
+              <p class="note" id="note1">Finish lessons 1 to 3 to unlock the challenge.</p>
+              <ul>
+                <li><a href="#lesson-1">1. How a web page is built <b id="badge">Play ▶</b></a></li>
+                <li><a href="#lesson-2">2. Useful HTML tags <b id="badge2">Play ▶</b></a></li>
+                <li><a href="#lesson-3">3. Create your neon title <b id="badge3">Play ▶</b></a></li>
+                <li id="ch-li-open" hidden><a href="#challenge-1">4. Challenge: your retro fan page <b id="badgech">Play ▶</b></a></li>
+                <li id="ch-li-lock"><span>4. Challenge: your retro fan page <em>Locked</em></span></li>
+              </ul>
+            </div>
+            <div class="level locked" id="lvl2">
+              <small>LEVEL 2</small>
+              <h3>Level Up</h3>
+              <p>Layout and animation</p>
+              <p class="note" id="note2">Finish the Level 1 challenge to unlock this level.</p>
+              <ul>
+                <li><span>Synthwave website for phones <em>Soon</em></span></li>
+              </ul>
+            </div>
+            <div class="level locked">
+              <small>LEVEL 3</small>
+              <h3>Boss Level</h3>
+              <p>JavaScript</p>
+              <p class="note">Finish Level 2 to unlock this level.</p>
+              <ul>
+                <li><span>Film grain effect <em>Soon</em></span></li>
+                <li><span>Small retro game <em>Soon</em></span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="block">
+          <h2>How a lesson works</h2>
+          <ol class="how">
+            <li><b>See it</b>Look at what you are going to build.</li>
+            <li><b>Try it</b>Change the code and watch the result right away.</li>
+            <li><b>Make it yours</b>Write your own words. Hints help when you get stuck.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <!-- Screen: lesson-1 -->
+    <div id="view-lesson-1" hidden>
+      <div class="arch lessonpic" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="lessonhead">
+          <h1>Lesson 1: How a web page is built</h1>
+          <p class="sub">Learn how an HTML page is put together, then write your first one. <span id="count" aria-live="polite"></span></p>
+        </div>
+        <div class="lesson">
+          <div class="steps">
+            <div class="step">
+              <h2>1. What is HTML?</h2>
+              <p>HTML tells the browser what is on a page: headings, text, pictures and links. You write it with <b>tags</b>.</p>
+              <pre><code>&lt;p&gt;I love the 80s.&lt;/p&gt;</code></pre>
+              <p><code>&lt;p&gt;</code> opens a paragraph and <code>&lt;/p&gt;</code> closes it. The closing tag has a <code>/</code>. Together with the text between them, they make an <b>element</b>.</p>
+              <p>Some tags, such as <code>&lt;meta&gt;</code>, have nothing inside, so they have no closing tag.</p>
+            </div>
+            <div class="step">
+              <h2>2. The skeleton of a page</h2>
+              <p>Most pages start with this structure:</p>
+              <pre><code>&lt;!DOCTYPE html&gt;
+              &lt;html lang="en"&gt;
+                &lt;head&gt;
+                  &lt;meta charset="UTF-8"&gt;
+                  &lt;title&gt;My first page&lt;/title&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
+                  &lt;h1&gt;Hello!&lt;/h1&gt;
+                &lt;/body&gt;
+              &lt;/html&gt;</code></pre>
+              <dl>
+                <div><dt><code>&lt;!DOCTYPE html&gt;</code></dt><dd>Tells the browser to use modern HTML rules.</dd></div>
+                <div><dt><code>&lt;html lang="en"&gt;</code></dt><dd>Holds the page. <code>lang="en"</code> says it is in English.</dd></div>
+                <div><dt><code>&lt;meta charset="UTF-8"&gt;</code></dt><dd>Helps letters such as é and symbols show correctly.</dd></div>
+              </dl>
+              <p class="gap-top">Tags go inside other tags, like boxes in a box. The spaces at the start of lines make this easier to see.</p>
+            </div>
+            <div class="step">
+              <h2>3. Head and body</h2>
+              <div class="tree">html<div>head<small>Information about the page. For example, the <b>title</b> shown on the browser tab.</small></div><div class="b">body<small>The content you see on the page: headings, text, pictures and more.</small></div></div></div>
+            <div class="step">
+              <h2>4. Your first two tags</h2>
+              <p><code>&lt;h1&gt;</code> is the main heading. <code>&lt;p&gt;</code> is a paragraph. Both go inside the body.</p>
+              <pre><code>&lt;h1&gt;About me&lt;/h1&gt;
+              &lt;p&gt;I am learning to code.&lt;/p&gt;</code></pre>
+            </div>
+            <div class="step">
+              <h2>5. Your turn</h2>
+              <p>Use the code editor. Watch both the tab and the page in the preview. On a small screen, they are below these steps.</p>
+              <div class="check" id="c1"><i></i>Change the page title between the <code>title</code> tags</div>
+              <div class="check" id="c2"><i></i>Change the heading between the <code>h1</code> tags</div>
+              <div class="check" id="c3"><i></i>Add a paragraph under the heading to introduce yourself</div>
+              <p class="gap-top-lg">Your page can be seen only by you here, but you can use a nickname if you like.</p>
+            </div>
+            <div class="step">
+              <h2>Stuck?</h2>
+              <details><summary>Hint: where does the paragraph go?</summary><p>Start a new line after <code>&lt;/h1&gt;</code> and before <code>&lt;/body&gt;</code>. Write an opening tag, your text, then a closing tag.</p></details>
+              <details><summary>Common mistakes</summary><p>A closing tag without <code>/</code>, a missing <code>&lt;</code> or <code>&gt;</code>, or page content written inside the head. The browser may still show something when the code has a mistake, so check your tags.</p></details>
+              <details><summary>Show one solution</summary>
+              <pre><code>&lt;!DOCTYPE html&gt;
+              &lt;html lang="en"&gt;
+                &lt;head&gt;
+                  &lt;meta charset="UTF-8"&gt;
+                  &lt;title&gt;Player One&lt;/title&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
+                  &lt;h1&gt;Welcome to my page&lt;/h1&gt;
+                  &lt;p&gt;I am learning to code.&lt;/p&gt;
+                &lt;/body&gt;
+              &lt;/html&gt;</code></pre></details>
+            </div>
+            <div class="step">
+              <h2>Bonus</h2><p>Add a second paragraph about something you enjoy.</p>
+            </div>
+            <div id="win" class="win" role="status" hidden>
+              <h2>Level clear!</h2><p>You changed a page title and a heading, and added your own paragraph. Next, build a profile page with more tags.</p><a class="btn" href="#lesson-2">Start lesson 2</a>
+            </div>
+          </div>
+          <div class="work">
+            <div class="bar">
+              <label for="editor">YOUR CODE</label>
+              <button class="btn ghost" id="reset" type="button">Start again</button>
+            </div>
+            <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            <div class="bar">
+              <strong>LIVE PREVIEW</strong>
+            </div>
+            <div class="browser short">
+              <span class="tab" id="tab"></span>
+              <iframe id="preview" title="Live preview of your page" sandbox="allow-same-origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: lesson-2 -->
+    <div id="view-lesson-2" hidden>
+      <div class="arch lessonpic carpic" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="lessonhead">
+            <h1>Lesson 2: Useful HTML tags</h1>
+            <p class="sub">Build a profile page, one tag at a time. <span id="l2count" aria-live="polite"></span></p>
+          </div>
+          <div class="lesson">
+            <div class="steps">
+              <div class="step">
+                <h2>Before you start</h2>
+                <p>You will turn a short page into a <b>profile page</b>. Read one idea, then try it right away. Write all new code <b>inside the body</b>, above <code>&lt;/body&gt;</code>.</p><p>You can use made-up details. You don’t need to share anything private. On a small screen, the editor and preview are below the lesson.</p>
+              </div>
+              <div class="step">
+                <h2>1. Smaller headings</h2>
+                <p><code>&lt;h1&gt;</code> is the main heading. <code>&lt;h2&gt;</code> starts a section under it.</p>
+                <pre><code>&lt;h2&gt;Things I like&lt;/h2&gt;</code></pre>
+                <div class="check" id="l2c1">
+                  <i></i>Add an <code>h2</code> heading
+                </div>
+              </div>
+              <div class="step">
+                <h2>2. Important and stressed words</h2>
+                <p><code>&lt;strong&gt;</code> marks important text, usually shown in bold. <code>&lt;em&gt;</code> adds stress, usually shown in italics. They go inside other elements, such as a paragraph.</p>
+                <pre><code>&lt;p&gt;I &lt;em&gt;really&lt;/em&gt; like &lt;strong&gt;retro games&lt;/strong&gt;.&lt;/p&gt;</code></pre>
+                <p>Close the inner tag before you close the outer one.</p>
+                <div class="check" id="l2c2">
+                  <i></i>Use both <code>strong</code> and <code>em</code>
+                </div>
+              </div>
+              <div class="step">
+                <h2>3. A list with bullets</h2>
+                <p><code>&lt;ul&gt;</code> is a list where the order doesn’t matter. Each <code>&lt;li&gt;</code> is one item.</p>
+                <pre><code>&lt;ul&gt;
+                  &lt;li&gt;Synth music&lt;/li&gt;
+                  &lt;li&gt;Arcade games&lt;/li&gt;
+                  &lt;li&gt;Neon lights&lt;/li&gt;
+                &lt;/ul&gt;</code></pre>
+                <div class="check" id="l2c3">
+                  <i></i>Make a <code>ul</code> list with at least 3 items
+                </div>
+              </div>
+              <div class="step">
+                <h2>4. A numbered list</h2>
+                <p><code>&lt;ol&gt;</code> is a list where the order matters, such as a top 3. It uses <code>&lt;li&gt;</code> too.</p>
+                <pre><code>&lt;ol&gt;
+                  &lt;li&gt;Press start&lt;/li&gt;
+                  &lt;li&gt;Play&lt;/li&gt;
+                &lt;/ol&gt;</code></pre>
+                <div class="check" id="l2c4">
+                  <i></i>Make an <code>ol</code> list with at least 2 items
+                </div>
+              </div>
+              <div class="step">
+                <h2>5. Links</h2>
+                <p><code>&lt;a&gt;</code> makes a link. <code>href</code> is the address it goes to. The text between the tags is what people click.</p>
+                <pre><code>&lt;a href="https://developer.mozilla.org/"&gt;Learn more about the web&lt;/a&gt;</code></pre>
+                <p><code>href</code> is an <b>attribute</b>: extra information inside the opening tag. In this lesson’s preview, links don’t open. Their address is shown under the page.</p>
+                <div class="check" id="l2c5">
+                  <i></i>Add a link with text and an address starting <code>https://</code>
+                </div>
+              </div>
+              <div class="step">
+                <h2>6. Pictures</h2>
+                <p><code>&lt;img&gt;</code> shows a picture. It has no closing tag.</p>
+                <pre><code>&lt;img src="cassette.svg" alt="A pink cassette tape"&gt;</code></pre>
+                <p><code>src</code> says which picture file to use. <code>alt</code> describes it for people who can’t see it, for example when using a screen reader. It also helps if the picture doesn’t load. A picture used only as decoration can have an empty <code>alt=""</code>. Here your picture shows something, so describe it.</p>
+                <p>Choose one sample file: <code>cassette.svg</code>, <code>sunset.svg</code> or <code>floppy.svg</code>. They work in this lesson only. On your own site, use pictures you made or may use.</p>
+                <div class="check" id="l2c6">
+                  <i></i>Add a sample picture with a description in <code>alt</code>
+                </div>
+              </div>
+              <div class="step">
+                <h2>Stuck?</h2>
+                <details>
+                  <summary>Hint: my picture is missing</summary>
+                  <p>Check the file name letter by letter, including <code>.svg</code>. Put it between quotes after <code>src=</code>.</p>
+                </details>
+                <details>
+                  <summary>Common mistakes</summary>
+                  <p>A missing quote around an attribute, an <code>li</code> outside its list, or a forgotten closing tag such as <code>&lt;/a&gt;</code> or <code>&lt;/ul&gt;</code>.</p>
+                </details>
+                <details>
+                  <summary>Show one solution (body only)</summary>
+                  <pre><code>&lt;h1&gt;Player One&lt;/h1&gt;
+                    &lt;p&gt;I &lt;em&gt;really&lt;/em&gt; like &lt;strong&gt;retro games&lt;/strong&gt;.&lt;/p&gt;
+                    &lt;img src="cassette.svg" alt="A pink cassette tape"&gt;
+                    &lt;h2&gt;Things I like&lt;/h2&gt;
+                    &lt;ul&gt;
+                      &lt;li&gt;Synth music&lt;/li&gt;
+                      &lt;li&gt;Arcade games&lt;/li&gt;
+                      &lt;li&gt;Neon lights&lt;/li&gt;
+                    &lt;/ul&gt;
+                    &lt;h2&gt;My game plan&lt;/h2&gt;
+                    &lt;ol&gt;
+                      &lt;li&gt;Learn HTML&lt;/li&gt;
+                      &lt;li&gt;Add some style&lt;/li&gt;
+                    &lt;/ol&gt;
+                    &lt;a href="https://developer.mozilla.org/"&gt;Learn more about the web&lt;/a&gt;</code>
+                  </pre>
+                </details>
+              </div>
+              <div class="step">
+                <h2>Bonus</h2>
+                <p>Add another section with its own <code>h2</code>. Can you put a link inside a list item?</p>
+              </div>
+              <div id="l2win" class="win" role="status" hidden>
+                <h2>Level clear!</h2>
+                <p>You built a profile page with headings, lists, a link and a picture. Next, make it glow.</p>
+                <a class="btn" href="#lesson-3">Start lesson 3</a>
+              </div>
+            </div>
+          <div class="work">
+            <div class="bar">
+              <label for="l2editor">YOUR CODE</label>
+              <button class="btn ghost" id="l2reset" type="button">Start again</button>
+            </div>
+            <textarea id="l2editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            <div class="bar">
+              <strong>LIVE PREVIEW</strong>
+            </div>
+            <div class="browser">
+              <span class="tab" id="l2tab"></span><iframe id="l2preview" title="Live preview of your profile page" sandbox="allow-same-origin"></iframe>
+            </div>
+            <p class="sub links" id="l2links"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: lesson-3 -->
+    <div id="view-lesson-3" hidden>
+      <div class="arch lessonpic horizonpic" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="lessonhead">
+            <h1>Lesson 3: Create your neon title</h1>
+            <p class="sub">Style your profile page with CSS. <span id="l3count" aria-live="polite"></span></p>
+          </div>
+        <div class="lesson">
+          <div class="steps">
+            <div class="step">
+              <h2>Before you start</h2>
+              <p>You will style your <b>profile page from Lesson 2</b>. The editor holds a copy, so Lesson 2 stays as it is. If you skipped it, a sample page is there for you.</p><p>CSS is written with US spelling: the property is <code>color</code>, not <code>colour</code>.</p>
+            </div>
+            <div class="step">
+              <h2>1. What is CSS?</h2>
+              <p>HTML says <i>what</i> is on the page. <b>CSS</b> says <i>how it looks</i>. In this page, CSS lives in a <code>&lt;style&gt;</code> tag inside the head. It is already there.</p>
+              <pre><code>h1 {
+                color: black;
+              }</code></pre>
+              <p>This is a <b>rule</b>. <code>h1</code> says which elements to style. Inside the curly braces, each line is a <b>property</b> and a <b>value</b>, separated by a colon, and it ends with a semicolon.</p>
+            </div>
+            <div class="step">
+              <h2>2. A dark page</h2>
+              <p>Find the <code>body</code> rule. <code>background-color</code> is the page background and <code>color</code> is the colour of the text. Choose a dark background and light text.</p>
+              <p>A colour can be a name, such as <code>white</code>, or a hex code, such as <code>#12071f</code>. Some colours to try:</p>
+              <div class="swatches">
+                <span style="background:#12071f;color:#fff">#12071f</span>
+                <span style="background:#ffd6f6;color:#000">#ffd6f6</span>
+                <span style="background:#ff2fb3;color:#000">#ff2fb3</span>
+                <span style="background:#4de8ff;color:#000">#4de8ff</span>
+                <span style="background:#ffc04d;color:#000">#ffc04d</span>
+                <span style="background:#ea00ff;color:#000">#ea00ff</span>
+              </div>
+              <div class="check" id="l3c1"><i></i>The page has a dark background and light text</div>
+            </div>
+            <div class="step">
+              <h2>3. Colour the title</h2>
+              <p>In the <code>h1</code> rule, change <code>color</code>. Pick a colour that is easy to read on your dark background.</p>
+              <div class="check" id="l3c2">
+                <i></i>The title has a new colour that is easy to read
+              </div>
+            </div>
+            <div class="step">
+              <h2>4. Add the glow</h2>
+              <p><code>text-shadow</code> draws a shadow behind text. With no offset, it looks like a glow. Add this line inside the <code>h1</code> rule, before the closing brace:</p>
+              <pre><code>text-shadow: 0 0 20px #ff2fb3;</code></pre>
+              <p>The first two numbers move the shadow sideways and down. Keep them at <code>0</code>. The third is how soft it is, and the last is its colour. A bigger number gives a wider glow.</p>
+              <div class="check" id="l3c3">
+                <i></i>The title has a glow
+              </div>
+            </div>
+            <div class="step">
+              <h2>5. Centre and enlarge</h2>
+              <p>Add two more lines to the <code>h1</code> rule:</p>
+              <pre><code>text-align: center;
+              font-size: 48px;</code></pre>
+              <p><code>px</code> means pixels. Try other sizes too.</p>
+              <div class="check" id="l3c4">
+                <i></i>The title is centred
+              </div>
+              <div class="check" id="l3c5">
+                <i></i>The title is at least 40px big
+              </div>
+            </div>
+            <div class="step">
+              <h2>Stuck?</h2>
+              <details>
+                <summary>Hint: nothing changed</summary>
+                <p>Each line needs a colon and ends with <code>;</code>. Every rule starts with <code>{</code> and ends with <code>}</code>. New lines go <b>inside</b> the braces.</p>
+              </details>
+              <details>
+                <summary>Hint: my background doesn’t turn dark</summary><p>Use <code>background-color</code> in the <code>body</code> rule and check the colour for typos. Colour names are in English.</p>
+              </details>
+              <details>
+                <summary>Common mistakes</summary><p>Writing <code>colour</code> instead of <code>color</code>, a missing <code>;</code>, a missing <code>}</code>, or adding the new lines outside the braces.</p>
+              </details>
+              <details>
+                <summary>Show one solution (style block)</summary>
+                <pre><code>&lt;style&gt;
+                body {
+                  background-color: #12071f;
+                  color: white;
+                }
+
+                h1 {
+                  color: #ffd6f6;
+                  text-align: center;
+                  font-size: 48px;
+                  text-shadow: 0 0 10px #ff2fb3, 0 0 30px #ff2fb3;
+                }
+                &lt;/style&gt;</code></pre><p>The two shadows in a row, separated by a comma, give a stronger glow.</p>
+              </details>
+            </div>
+            <div class="step">
+              <h2>Bonus</h2>
+              <p>Give the <code>h2</code> headings a glow too. Change the font with <code>font-family: "Courier New", monospace;</code>. Colour the links with a rule that starts with <code>a {</code>. Fonts must exist on the viewer’s device, so stick to common ones.</p></div>
+              <div id="l3win" class="win" role="status" hidden>
+                <h2>Lesson clear!</h2>
+                <p id="l3winmsg"></p>
+                <a class="btn" id="l3winbtn" href="#map">Back to the course map</a>
+              </div>
+          </div>
+          <div class="work">
+            <div class="bar">
+              <label for="l3editor">YOUR CODE</label>
+              <span class="btns">
+                <button class="btn ghost" id="l3copy" type="button">Copy my code</button>
+                <button class="btn ghost" id="l3reset" type="button">Start again</button>
+              </span>
+            </div>
+            <textarea id="l3editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            <div class="bar">
+              <strong>LIVE PREVIEW</strong>
+            </div>
+            <div class="browser">
+              <span class="tab" id="l3tab"></span><iframe id="l3preview" title="Live preview of your styled page" sandbox="allow-same-origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: challenge-1 -->
+    <div id="view-challenge-1" hidden>
+      <div class="arch lessonpic tunnelpic" aria-hidden="true"></div>
+      <div class="wrap">
+        <div id="ch-lock" hidden>
+          <div class="lessonhead">
+            <h1>Challenge locked</h1>
+            <p class="sub">Finish the three lessons first. Then you can build a page on your own.</p>
+          </div>
+          <ul class="todo" id="ch-todo"></ul>
+          <a class="btn" id="ch-go" href="#map">Go to the next lesson</a>
+        </div>
+        <div id="ch-open">
+          <div class="lessonhead">
+            <h1>Level 1 challenge: Your retro fan page</h1>
+            <p class="sub">No steps this time. Use what you learned. <span id="chcount" aria-live="polite"></span></p>
+          </div>
+          <div class="lesson">
+            <div class="steps">
+              <div class="step">
+                <h2>The brief</h2>
+                <p>Make a fan page about something you love from the 80s or 90s: a game, a band, a film or a gadget.</p><p>Do the goals in any order. Use only public or made-up details, and nothing private. For the picture, choose <code>cassette.svg</code>, <code>sunset.svg</code> or <code>floppy.svg</code>.</p>
+              </div>
+              <div class="step">
+                <h2>Your goals</h2>
+                <div id="chgoals" class="goals">
+                  <div class="check" id="chc1">
+                    <i></i>Give the page a title, between the <code>title</code> tags
+                  </div>
+                  <div class="check" id="chc2">
+                    <i></i>Add a main heading with <code>h1</code>
+                  </div>
+                  <div class="check" id="chc3">
+                    <i></i>Add two section headings with <code>h2</code>
+                  </div>
+                  <div class="check" id="chc4">
+                    <i></i>Write a paragraph with <code>strong</code> or <code>em</code> in it
+                  </div>
+                  <div class="check" id="chc5">
+                    <i></i>Add a list with at least 3 items
+                  </div>
+                  <div class="check" id="chc6">
+                    <i></i>Add a link, with text and an address starting <code>https://</code>
+                  </div>
+                  <div class="check" id="chc7">
+                    <i></i>Add a sample picture, with a description in <code>alt</code>
+                  </div>
+                  <div class="check" id="chc8">
+                    <i></i>Give the page a dark background and light text
+                  </div>
+                  <div class="check" id="chc9">
+                    <i></i>Make the main title glow
+                  </div>
+                </div>
+              </div>
+              <div class="step">
+                <h2>Stuck?</h2>
+                <p>Try first. Then ask for a hint about the next goal you haven’t done yet.</p>
+                <button class="btn ghost" id="chhint" type="button">Give me a hint</button>
+                <p id="chhinttext" class="gap-top" aria-live="polite"></p>
+                <details>
+                  <summary>Show an example page (try first!)</summary>
+                  <pre><code>&lt;!DOCTYPE html&gt;
+                  &lt;html lang="en"&gt;
+                    &lt;head&gt;
+                      &lt;meta charset="UTF-8"&gt;
+                      &lt;title&gt;Floppy Disks Forever&lt;/title&gt;
+                      &lt;style&gt;
+                        body {
+                          background-color: #12071f;
+                          color: white;
+                        }
+
+                        h1 {
+                          color: #ffd6f6;
+                          text-align: center;
+                          text-shadow: 0 0 10px #ff2fb3, 0 0 30px #ff2fb3;
+                        }
+                      &lt;/style&gt;
+                    &lt;/head&gt;
+                    &lt;body&gt;
+                      &lt;h1&gt;Floppy Disks Forever&lt;/h1&gt;
+                      &lt;p&gt;Floppy disks were &lt;strong&gt;the&lt;/strong&gt; way to carry files.&lt;/p&gt;
+                      &lt;img src="floppy.svg" alt="A blue floppy disk"&gt;
+                      &lt;h2&gt;Why I like them&lt;/h2&gt;
+                      &lt;ul&gt;
+                        &lt;li&gt;The clunky click&lt;/li&gt;
+                        &lt;li&gt;The colourful labels&lt;/li&gt;
+                        &lt;li&gt;The tiny storage&lt;/li&gt;
+                      &lt;/ul&gt;
+                      &lt;h2&gt;Learn more&lt;/h2&gt;
+                      &lt;a href="https://en.wikipedia.org/wiki/Floppy_disk"&gt;Floppy disk on Wikipedia&lt;/a&gt;
+                    &lt;/body&gt;
+                  &lt;/html&gt;</code></pre>
+                </details>
+              </div>
+              <div id="chwin" class="win" role="status" hidden>
+                <h2>Level 1 complete!</h2>
+                <p>You built and styled a page on your own. Level 2 is now unlocked, but it is still being made. To keep your page, press “Copy my code”, paste it into a new file called <code>index.html</code> and open that file in your browser.</p>
+                <a class="btn" href="#map">Back to the course map</a>
+              </div>
+            </div>
+            <div class="work">
+              <div class="bar">
+                <label for="cheditor">YOUR CODE</label>
+                <span class="btns">
+                  <button class="btn ghost" id="chcopy" type="button">Copy my code</button>
+                  <button class="btn ghost" id="chreset" type="button">Start again</button>
+                </span>
+              </div>
+              <textarea id="cheditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+              <div class="bar">
+                <strong>LIVE PREVIEW</strong>
+              </div>
+              <div class="browser">
+                <span class="tab" id="chtab"></span>
+                <iframe id="chpreview" title="Live preview of your fan page" sandbox="allow-same-origin"></iframe>
+              </div>
+              <p class="sub links" id="chlinks"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: about -->
+    <div id="view-about" hidden>
+      <div class="aboutwrap">
+        <div class="arch" aria-hidden="true"></div>
+        <div class="aboutbox">
+          <h2>About</h2>
+          <p>Hi, I'm Jonathan. I'm an integration engineer in Luxembourg with a background in C++, C# and web development, and I love the style of the 80s.</p>
+          <p>I made Press Start Code so you can learn by building things that are fun to look at.</p>
+          <p>Your code and progress are saved only in this browser, when it allows it. This version has no accounts, chat or sign-up form.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap">© 2026 Jonathan Teixeira · Early preview</div></footer>
+
+    <!-- Scripts: order matters, each file uses the ones above it. See README.md. -->
+  <script src="js/storage.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/html-tools.js"></script>
+  <script src="js/lesson-engine.js"></script>
+  <script src="js/page-facts.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/jump-buttons.js"></script>
+  <script src="js/grain.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>

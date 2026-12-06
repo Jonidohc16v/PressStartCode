@@ -1,0 +1,381 @@
+/* Lessons and the challenge: instructions on the left, editor and live preview on the right. */
+
+/* Page header and layout */
+.lessonhead {
+  padding: 44px 0 18px
+}
+
+.lessonhead h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  text-shadow: 0 0 16px #f008b7
+}
+
+.lessonhead .sub {
+  margin: 8px 0 0
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px;
+  align-items: start
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0
+}
+
+/* Header pictures: one per lesson */
+.arch.lessonpic {
+  width: min(760px, 82%);
+  background-image: url("../images/keys.jpg");
+  background-position: center 65%
+}
+
+.arch.lessonpic.carpic {
+  background-image: url("../images/car.jpg");
+  background-position: center 62%
+}
+
+.arch.lessonpic.horizonpic {
+  background-image: url("../images/horizon.jpg");
+  background-position: center 58%
+}
+
+.arch.lessonpic.tunnelpic {
+  background-image: url("../images/tunnel.jpg");
+  background-position: center 40%
+}
+
+/* Steps */
+.step {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px
+}
+
+.step h2 {
+  font-size: 17px;
+  margin-bottom: 8px
+}
+
+.step p {
+  margin: 0 0 10px
+}
+
+.step p:last-child {
+  margin: 0
+}
+
+.step p.gap-top {
+  margin-top: 10px
+}
+
+.step p.gap-top-lg {
+  margin-top: 12px
+}
+
+.step dl {
+  margin: 0;
+  display: grid;
+  gap: 8px
+}
+
+.step dd {
+  margin: 0;
+  color: var(--muted)
+}
+
+code,
+pre,
+textarea {
+  font-family: var(--mono)
+}
+
+code {
+  font-size: .85em;
+  background: var(--code);
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #ffc7ef
+}
+
+pre {
+  background: var(--code);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1em
+}
+
+details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0
+}
+
+.swatches span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font: 13px var(--mono);
+  border: 1px solid var(--line)
+}
+
+.tree {
+  border: 2px solid var(--violet);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  font: 14px var(--mono)
+}
+
+.tree div {
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px
+}
+
+.tree .b {
+  border-color: var(--cyan)
+}
+
+.tree small {
+  display: block;
+  font: 15px/1.5 var(--body);
+  color: var(--muted)
+}
+
+/* Goals and the "level clear" message */
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 10px;
+  color: var(--muted)
+}
+
+.check i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center
+}
+
+.check code {
+  color: inherit
+}
+
+.check.done {
+  color: var(--ok)
+}
+
+.check.done i {
+  border-color: var(--ok)
+}
+
+.check.done i::after {
+  content: "✓"
+}
+
+.goals {
+  display: grid;
+  gap: 2px
+}
+
+.win {
+  border: 2px solid var(--ok);
+  border-radius: 10px;
+  padding: 16px 20px
+}
+
+.win h2 {
+  color: var(--ok);
+  font-size: 20px
+}
+
+/* Editor and live preview */
+.work {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+.bar label,
+.bar strong {
+  font: 700 13px var(--display);
+  letter-spacing: .08em
+}
+
+.btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+textarea {
+  width: 100%;
+  height: min(46vh, 430px);
+  min-height: 260px;
+  resize: vertical;
+  background: var(--code);
+  color: #f4eefe;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre;
+  tab-size: 2
+}
+
+.browser {
+  border: 1px solid var(--violet);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #d9d3e3
+}
+
+.tab {
+  display: inline-block;
+  max-width: 80%;
+  margin: 8px 0 0 10px;
+  padding: 6px 16px;
+  background: #fff;
+  color: #17121f;
+  border-radius: 8px 8px 0 0;
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: bottom
+}
+
+.browser iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
+  background: #fff
+}
+
+.browser.short iframe {
+  height: 240px
+}
+
+.work .links {
+  margin: 0;
+  overflow-wrap: anywhere
+}
+
+/* Phone helpers: jump to the editor and back (added by js/jump-buttons.js) */
+.jump,
+.jumpback {
+  display: none
+}
+
+/* Locked challenge page */
+.todo {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 520px
+}
+
+.todo li>* {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none
+}
+
+.todo li.done>* {
+  color: var(--ok);
+  border-color: var(--ok)
+}
+
+@media(min-width:861px) {
+  .work textarea {
+    height: calc(48vh - 60px);
+    min-height: 180px
+  }
+
+  .work .browser iframe {
+    height: calc(52vh - 150px);
+    min-height: 160px
+  }
+}
+
+@media(max-width:860px) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .work {
+    position: static
+  }
+
+  .arch.lessonpic {
+    width: 100%
+  }
+
+  .jump {
+    display: inline-block;
+    margin-top: 10px
+  }
+
+  .jumpback {
+    display: inline-block;
+    justify-self: start
+  }
+}

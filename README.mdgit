@@ -1,0 +1,1 @@
+"# PressStartCode"  initgit add README.mdgit commit -m "first commit"git branch -M maingit remote add origin https://github.com/Jonidohc16v/PressStartCode.gitgit push -u origin main

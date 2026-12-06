@@ -1,0 +1,204 @@
+/* Home page: neon hero and the course map. */
+
+/* Hero: tunnel picture, two glowing frames, horizon picture inside */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: #12001c url("../images/tunnel.jpg") center/cover;
+  border: 0
+}
+
+.hero .wrap {
+  position: relative;
+  padding-block: 48px 56px
+}
+
+#grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .09;
+  pointer-events: none
+}
+
+.frame {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(10px, 2.4vw, 30px);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px var(--violet), inset 0 0 18px #ea00ff30
+}
+
+.frame .frame {
+  padding: clamp(10px, 2.4vw, 30px)
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 430px;
+  padding: 32px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px var(--violet);
+  background: #1a0428 url("../images/horizon.jpg") center/cover
+}
+
+.hero h1 {
+  font-weight: 900;
+  font-size: clamp(28px, 5.4vw, 54px);
+  color: #fff;
+  text-shadow: 0 4px 2px var(--violet), 0 0 22px #f008b7
+}
+
+.script {
+  display: block;
+  font: 400 clamp(40px, 6.4vw, 60px)/1.2 var(--script);
+  color: #ff0ff8;
+  text-shadow: 5px 4px 0 #000, 0 0 24px #f008b7;
+  transform: skew(-10deg, -6deg);
+  margin: 6px 0 14px
+}
+
+.cursor {
+  animation: blink 1.1s steps(1) infinite
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0
+  }
+}
+
+.hero p {
+  max-width: 34rem;
+  margin: 0;
+  background: #0d0618e0;
+  padding: 12px 18px;
+  border-radius: 8px
+}
+
+/* Course map */
+section.block {
+  padding: 56px 0 8px
+}
+
+.block h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 16px #f008b7
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px
+}
+
+.level {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 22px
+}
+
+.level.open {
+  border-color: var(--violet);
+  box-shadow: 0 0 24px #ea00ff40
+}
+
+.level.locked {
+  opacity: .72
+}
+
+.level small {
+  font: 700 12px var(--display);
+  letter-spacing: .12em;
+  color: var(--cyan)
+}
+
+.level h3 {
+  font-size: 21px;
+  margin: 6px 0
+}
+
+.level p {
+  margin: 0 0 14px;
+  color: var(--muted)
+}
+
+.level .note {
+  font-size: 14px;
+  color: var(--cyan)
+}
+
+.level ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px
+}
+
+.level li>* {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px
+}
+
+.level li a {
+  color: #fff;
+  border-color: var(--pink);
+  text-decoration: none;
+  font-weight: 700
+}
+
+.level li span {
+  color: var(--muted)
+}
+
+/* "How a lesson works" */
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none
+}
+
+.how li {
+  border-top: 2px solid var(--violet);
+  padding-top: 12px
+}
+
+.how b {
+  display: block;
+  font-family: var(--display);
+  font-size: 16px
+}
+
+@media(max-width:860px) {
+
+  .map,
+  .how {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .screen {
+    min-height: 420px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .cursor {
+    animation: none
+  }
+}

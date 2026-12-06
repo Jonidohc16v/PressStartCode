@@ -1,0 +1,189 @@
+/* Press Start Code: shared base.
+   Design tokens, reset, header, footer, buttons and the curved picture used on every page.
+   Load order: base.css, home.css, lesson.css, about.css. */
+
+@font-face {
+  font-family: 'GoodTimes';
+  src: url("../fonts/good-times.otf") format("opentype")
+}
+
+@font-face {
+  font-family: 'LeviBrush';
+  src: url("../fonts/levi-brush.ttf") format("truetype")
+}
+
+/* One dark look on purpose, so there is no light theme. */
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #140a1d;
+  --line: #4a1d5c;
+  --text: #ece8f6;
+  --muted: #b4abc9;
+  --pink: #ff2fb3;
+  --violet: #ea00ff;
+  --cyan: #4de8ff;
+  --code: #090411;
+  --ok: #6dffb0;
+  --display: 'GoodTimes', 'Orbitron', system-ui, sans-serif;
+  --script: 'LeviBrush', 'Mr Dafoe', cursive;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box
+}
+
+[hidden] {
+  display: none !important
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--body)
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px))
+}
+
+a {
+  color: var(--cyan)
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 0
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 60ch
+}
+
+.nojs {
+  padding: 24px;
+  text-align: center
+}
+
+/* Header and menu */
+header {
+  border: 0;
+  background: #0b0012
+}
+
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px
+}
+
+.logo,
+nav a {
+  color: #fbeeff;
+  text-decoration: none;
+  text-shadow: 1px -1px 2px #fff, 0 0 18px #f008b7
+}
+
+.logo {
+  font: 400 18px var(--display);
+  letter-spacing: .06em
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px
+}
+
+nav a {
+  font: 400 15px var(--display);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent
+}
+
+nav a:hover,
+nav a[aria-current] {
+  border-color: var(--pink)
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font: 400 15px var(--display);
+  color: #fff;
+  background: #8a0a96;
+  border: 2px solid var(--violet);
+  border-radius: 8px;
+  padding: 12px 22px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ea00ff80
+}
+
+.btn:hover {
+  background: #a50cb3
+}
+
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--line);
+  font-size: 13px;
+  padding: 8px 14px
+}
+
+.btn.ghost:hover {
+  border-color: var(--cyan);
+  background: transparent
+}
+
+/* Curved picture from the portfolio (lesson, challenge and about pages) */
+.arch {
+  position: relative;
+  height: clamp(170px, 28vw, 290px);
+  background: center/cover;
+  border-radius: 0 0 50% 0/0 0 100% 0;
+  box-shadow: 0 4px 90px #ea00ffb0
+}
+
+footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px
+}
+
+footer .wrap {
+  padding-block: 20px
+}
+
+@media(max-width:860px) {
+  nav {
+    gap: 6px 14px
+  }
+
+  nav a {
+    font-size: 12px
+  }
+}
