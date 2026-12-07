@@ -132,7 +132,8 @@ nav a[aria-current] {
   display: inline-block;
   font: 400 15px var(--display);
   color: #fff;
-  background: #8a0a96;
+  /*background: #8a0a96;*/
+  background: #0d0618e0;
   border: 2px solid var(--violet);
   border-radius: 8px;
   padding: 12px 22px;
