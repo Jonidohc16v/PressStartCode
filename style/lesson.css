@@ -210,6 +210,12 @@ summary {
   content: "✓"
 }
 
+.check:not(.done) i::after {
+  content: "✕";
+  content: "✕" / "";
+  color: var(--muted)
+}
+
 .goals {
   display: grid;
   gap: 2px
