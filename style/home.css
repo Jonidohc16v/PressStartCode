@@ -74,12 +74,29 @@
   }
 }
 
+/* Retro terminal box: scanlines, double neon border, hard shadow, typed-prompt arrow */
 .hero p {
+  position: relative;
   max-width: 34rem;
   margin: 0;
-  background: #0d0618e0;
-  padding: 12px 18px;
-  border-radius: 8px
+  padding: 16px 20px 16px 38px;
+  text-align: left;
+  font: 400 15px/1.7 var(--mono);
+  color: #eafcff;
+  background: repeating-linear-gradient(0deg, #00000040 0 1px, transparent 1px 3px), #0a0414f0;
+  border: 3px double var(--cyan);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--violet), 0 0 18px #4de8ff50
+}
+
+.hero p::before {
+  content: ">";
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: var(--pink);
+  font-weight: 700;
+  text-shadow: 0 0 8px var(--pink)
 }
 
 /* Course map */
@@ -200,5 +217,26 @@ section.block {
 @media(prefers-reduced-motion:reduce) {
   .cursor {
     animation: none
+  }
+}
+
+/* Home only: the menu pill floats over the hero picture instead of sitting on its own black strip.
+   The hero gets extra top padding equal to the menu height (about 76px, 98px on phones). */
+body.is-home header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: transparent
+}
+
+body.is-home .hero .wrap {
+  padding-top: 124px
+}
+
+@media(max-width:860px) {
+  body.is-home .hero .wrap {
+    padding-top: 148px
   }
 }

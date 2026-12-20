@@ -86,16 +86,23 @@ h3 {
 /* Header and menu */
 header {
   border: 0;
-  background: #0b0012
+  /*background: #0b0012*/
 }
 
 header .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 6px 28px;
   align-items: center;
-  justify-content: space-between;
-  padding-block: 14px
+   justify-content: space-between;
+  max-width: min(1200px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  margin: 14px auto;
+  padding: 8px 30px;
+  background: var(--panel);
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  box-shadow: 0 0 14px #f008b780, inset 0 0 16px #ea00ff30
 }
 
 .logo,
@@ -180,6 +187,12 @@ footer .wrap {
 }
 
 @media(max-width:860px) {
+  header .wrap {
+    gap: 4px 14px;
+    padding: 8px 20px;
+    border-radius: 28px
+  }
+
   nav {
     gap: 6px 14px
   }

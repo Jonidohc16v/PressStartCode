@@ -9,6 +9,7 @@
     var v = VIEWS.indexOf(h) > -1 ? h : 'home';
 
     VIEWS.forEach(function (n) { $('view-' + n).hidden = n !== v; });
+    document.body.classList.toggle('is-home', v === 'home');   // on home, the menu floats over the hero picture
 
     if (v === 'lesson-3') PSC.L3.refresh();
     if (v === 'challenge-1' && PSC.unlocked()) PSC.CH.refresh();
