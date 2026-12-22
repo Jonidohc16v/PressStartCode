@@ -83,15 +83,15 @@
 
   // One hint per challenge goal, in goal order.
   var HINTS = [
-    'The page title goes in the head, between the <code>title</code> tags. See Lesson 1, step 5.',
-    'The main heading goes in the body, inside <code>h1</code> tags. See Lesson 1, step 4.',
-    'Use <code>h2</code> for section headings, and write two of them. See Lesson 2, step 1.',
-    'Put <code>strong</code> or <code>em</code> around some words inside a <code>p</code> paragraph. See Lesson 2, step 2.',
-    'A list is a <code>ul</code> with at least three <code>li</code> items inside it. See Lesson 2, step 3.',
-    'A link looks like <code>&lt;a href="https://…"&gt;text&lt;/a&gt;</code>. See Lesson 2, step 5.',
-    'A picture looks like <code>&lt;img src="floppy.svg" alt="…"&gt;</code>. Describe it in <code>alt</code>. See Lesson 2, step 6.',
-    'Add a <code>style</code> block at the end of the head. In a <code>body</code> rule, set <code>background-color</code> and <code>color</code>. See Lesson 3, step 2.',
-    'In an <code>h1</code> rule, add <code>text-shadow: 0 0 20px #ff2fb3;</code>. See Lesson 3, step 4.'
+    'The page title goes in the head, between the <code>title</code> tags. See Lesson 1, “Head and body”.',
+    'The main heading goes in the body, inside <code>h1</code> tags. See Lesson 1, “Your first two tags”.',
+    'Use <code>h2</code> for section headings, and write two of them. See Lesson 2, “Smaller headings”.',
+    'Put <code>strong</code> or <code>em</code> around some words inside a <code>p</code> paragraph. See Lesson 2, “Important and stressed words”.',
+    'A list is a <code>ul</code> with at least three <code>li</code> items inside it. See Lesson 2, “A list with bullets”.',
+    'A link looks like <code>&lt;a href="https://…"&gt;text&lt;/a&gt;</code>. See Lesson 2, “Links”.',
+    'A picture looks like <code>&lt;img src="floppy.svg" alt="…"&gt;</code>. Describe it in <code>alt</code>. See Lesson 2, “Pictures”.',
+    'Add a <code>style</code> block at the end of the head. In a <code>body</code> rule, set <code>background-color</code> and <code>color</code>. See Lesson 3, “A dark page”.',
+    'In an <code>h1</code> rule, add <code>text-shadow: 0 0 20px #ff2fb3;</code>. See Lesson 3, “Add the glow”.'
   ];
 
   PSC.$('chhint').addEventListener('click', function () {
